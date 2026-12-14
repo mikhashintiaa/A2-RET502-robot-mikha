@@ -269,27 +269,6 @@ feat(simulation): add PID response visualization
 test(firmware): add PID controller unit tests
 ```
 
-## 📋 Development Roadmap
-
-- [x] Git installation and configuration
-- [x] Monorepo initialization
-- [x] Git ignore and Git attributes
-- [x] PID controller implementation
-- [x] Output saturation
-- [x] Joint position simulation
-- [x] PID response visualization
-- [x] Minimum five Conventional Commits
-- [x] PID unit testing
-- [x] Project documentation
-- [ ] Remote GitHub repository
-- [ ] Anti-windup feature branch
-- [ ] Anti-windup performance evaluation
-- [ ] Pull Request
-- [ ] GitHub Actions CI
-- [ ] Peer code review
-- [ ] Merge into main branch
-- [ ] Release v0.1.0
-
 ## 📚 Reference
 
 Ryan Satria Wijaya. (2026).
