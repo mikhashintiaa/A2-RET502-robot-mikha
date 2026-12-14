@@ -1,0 +1,32 @@
+# ROS 2 generated files
+build/
+install/
+log/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Virtual environment
+.venv/
+venv/
+
+# Robot data files
+*.bag
+*.db3
+
+# Environment and credentials
+.env
+
+# IDE configuration
+.vscode/
+.idea/
+
+# Generated simulation results
+results/
+
+# Temporary files
+*.tmp
+*.swp
