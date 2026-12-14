@@ -6,7 +6,7 @@ from pathlib import Path
 from firmware.pid_controller import PIDController
 
 
-def simulate():
+def simulate(anti_windup=False):
     # Simulation parameters
     target = 90.0
     position = 0.0
@@ -24,7 +24,8 @@ def simulate():
         ki=0.4,
         kd=2.0,
         output_min=-100.0,
-        output_max=100.0
+        output_max=100.0,
+        anti_windup=anti_windup
     )
 
     records = []
