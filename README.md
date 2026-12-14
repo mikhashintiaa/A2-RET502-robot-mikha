@@ -2,13 +2,6 @@
 
 ### PID-Based Robot Manipulator with Git & CI/CD Integration
 
-![Python](https://img.shields.io/badge/Python-3.12-blue?logo=python&logoColor=white)
-![Git](https://img.shields.io/badge/Git-Version_Control-orange?logo=git&logoColor=white)
-![Controller](https://img.shields.io/badge/Controller-PID-blueviolet)
-![Architecture](https://img.shields.io/badge/Architecture-Monorepo-purple)
-![Testing](https://img.shields.io/badge/Testing-Unittest-green)
-![Course](https://img.shields.io/badge/Course-RET502-red)
-
 ---
 
 ## 📖 Project Overview
@@ -82,23 +75,6 @@ $$
 J\ddot{\theta}+B\dot{\theta}=u
 $$
 
-## ✨ Implemented Features
-
-| Feature | Status |
-|---|---|
-| Discrete PID Controller | ✅ Implemented |
-| Output Saturation | ✅ Implemented |
-| Single Joint Simulation | ✅ Implemented |
-| CSV Data Export | ✅ Implemented |
-| PID Response Visualization | ✅ Implemented |
-| Automated Unit Test | ✅ Implemented |
-| Conventional Commits | ✅ Implemented |
-| Monorepo Architecture | ✅ Implemented |
-| Anti-Windup Protection | ✅ Implemented |
-| GitHub Actions CI | ✅ Passed |
-| Pull Request and Code Review | ✅ Completed |
-| Release v0.1.0 | See GitHub Releases |
-
 ## 📂 Repository Structure
 
 ```text
@@ -152,41 +128,6 @@ The repository follows a monorepo architecture. Hardware, ROS 2, and Docker dire
 
 These parameters are used for a simplified numerical simulation and do not represent the specifications of a physical robot.
 
-## 🚀 Installation
-
-### Requirements
-
-- Python 3.12
-- Git
-- Git LFS
-- Matplotlib
-- NumPy
-
-### Create a Virtual Environment
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-```
-
-### Install Dependencies
-
-```bash
-python -m pip install -r requirements.txt
-```
-
-## ▶️ Running the Simulation
-
-```bash
-python -m simulation.joint_simulation
-```
-
-The simulation generates numerical response data in:
-
-```text
-results/joint_response_baseline.csv
-```
-
 ## 📊 Generate Response Visualization
 
 ```bash
@@ -221,55 +162,6 @@ The baseline results will be used as a reference for evaluating the anti-windup 
 
 ![Baseline PID Response](docs/images/pid_baseline_response.png)
 
-## 🧪 Unit Testing
-
-The project uses Python's built-in unittest framework.
-
-| Test | Description |
-|---|---|
-| Proportional control | Validate proportional calculation |
-| Integral control | Validate integral accumulation |
-| Derivative control | Validate derivative calculation |
-| Positive saturation | Validate maximum output limit |
-| Negative saturation | Validate minimum output limit |
-| Invalid time step | Validate time-step input |
-| Invalid output limits | Validate controller configuration |
-| Controller reset | Validate internal state reset |
-
-Run all unit tests:
-
-```bash
-python -m unittest discover -s tests -v
-```
-
-## 🌿 Git Development Workflow
-
-```mermaid
-flowchart LR
-    A["Main Branch"] --> B["Feature Branch"]
-    B --> C["Development"]
-    C --> D["Commit"]
-    D --> E["Pull Request"]
-    E --> F["CI Testing"]
-    F --> G["Code Review"]
-    G --> H["Merge"]
-    H --> I["Release v0.1.0"]
-```
-
-The repository uses Conventional Commits to maintain a structured and traceable development history.
-
-Examples:
-
-```text
-chore(repo): initialize robot monorepo
-feat(firmware): implement joint position PID controller
-feat(firmware): add output saturation
-feat(simulation): implement single joint position simulation
-feat(simulation): add PID response visualization
-test(firmware): add PID controller unit tests
-```
-
-
 ## Anti-Windup Performance Evaluation
 
 The conditional integration anti-windup controller
@@ -302,17 +194,6 @@ Automated testing is implemented using GitHub Actions.
 | Peer code review | Completed |
 | Reviewer approval | Approved |
 | Pull Request merge | Completed |
-
-## Peer Code Review
-
-The code review identified a potential division-by-zero
-issue in the overshoot reduction calculation.
-
-The implementation was revised to display N/A when
-the baseline overshoot equals zero.
-
-The revised Pull Request passed CI and received
-reviewer approval before merging into the main branch.
 
 ## 📚 Reference
 
