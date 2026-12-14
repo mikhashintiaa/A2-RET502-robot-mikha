@@ -128,13 +128,21 @@ def main():
 
     print("-" * 75)
 
-    reduction = (
-        (base_metrics["overshoot"]
-         - aw_metrics["overshoot"])
-        / base_metrics["overshoot"] * 100
-    )
+        # Prevent division by zero based on peer code review
+    if base_metrics["overshoot"] > 0:
+        reduction = (
+            (base_metrics["overshoot"]
+             - aw_metrics["overshoot"])
+            / base_metrics["overshoot"] * 100
+        )
 
-    print(f"Overshoot reduction: {reduction:.2f}%")
+        print(f"Overshoot reduction: {reduction:.2f}%")
+
+    else:
+        print(
+            "Overshoot reduction: N/A "
+            "(baseline overshoot is zero)"
+        )
 
     # Save performance metrics
     metrics_file = results_dir / "comparison_metrics.csv"
