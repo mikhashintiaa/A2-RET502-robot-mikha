@@ -94,10 +94,10 @@ $$
 | Automated Unit Test | ✅ Implemented |
 | Conventional Commits | ✅ Implemented |
 | Monorepo Architecture | ✅ Implemented |
-| Anti-Windup Protection | ⏳ Planned |
-| GitHub Actions CI | ⏳ Planned |
-| Pull Request and Code Review | ⏳ Planned |
-| Release v0.1.0 | ⏳ Planned |
+| Anti-Windup Protection | ✅ Implemented |
+| GitHub Actions CI | ✅ Passed |
+| Pull Request and Code Review | ✅ Completed |
+| Release v0.1.0 | See GitHub Releases |
 
 ## 📂 Repository Structure
 
@@ -268,6 +268,51 @@ feat(simulation): implement single joint position simulation
 feat(simulation): add PID response visualization
 test(firmware): add PID controller unit tests
 ```
+
+
+## Anti-Windup Performance Evaluation
+
+The conditional integration anti-windup controller
+is evaluated using the same PID gains, joint model,
+target position, and simulation duration as the baseline.
+
+| Performance Metric | Without Anti-Windup | With Anti-Windup |
+|---|---:|---:|
+| Final position (deg) | 92.1274 | 90.6181 |
+| Peak position (deg) | 101.0209 | 92.9635 |
+| Overshoot (%) | 12.2455 | 3.2928 |
+| Final error (deg) | -2.1274 | -0.6181 |
+| Settling time (s) | Not reached | 10.4800 |
+| Maximum abs integral | 122.3893 | 32.8309 |
+
+### PID Response Comparison
+
+![PID Comparison](docs/images/pid_comparison.png)
+
+## Continuous Integration
+
+Automated testing is implemented using GitHub Actions.
+
+| Validation | Result |
+|---|---|
+| Basic PID unit tests | 8 passed |
+| Anti-windup unit tests | 6 passed |
+| Total unit tests | 14 passed |
+| Pull Request CI | Passed |
+| Peer code review | Completed |
+| Reviewer approval | Approved |
+| Pull Request merge | Completed |
+
+## Peer Code Review
+
+The code review identified a potential division-by-zero
+issue in the overshoot reduction calculation.
+
+The implementation was revised to display N/A when
+the baseline overshoot equals zero.
+
+The revised Pull Request passed CI and received
+reviewer approval before merging into the main branch.
 
 ## 📚 Reference
 
